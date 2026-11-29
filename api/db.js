@@ -3,7 +3,7 @@
 import { q, esAdmin, responder, mensajeError, leerCuerpo } from './_lib.js';
 
 const TABLAS = {
-  ajustes:  { pk: 'id',  publica: true, cols: ['id', 'nombre', 'direccion', 'whatsapp', 'intervalo_min', 'anticipacion_min', 'dias_max', 'politica_cancelacion'] },
+  ajustes:  { pk: 'id',  publica: true, cols: ['id', 'nombre', 'direccion', 'whatsapp', 'intervalo_min', 'anticipacion_min', 'dias_max', 'politica_cancelacion', 'aviso', 'aviso_activo'] },
   servicios:{ pk: 'id',  publica: true, cols: ['id', 'nombre', 'descripcion', 'duracion_min', 'precio', 'activo', 'orden'] },
   horario:  { pk: 'dia', publica: true, cols: ['dia', 'abierto', 'apertura', 'cierre', 'colacion_inicio', 'colacion_fin'] },
   bloqueos: { pk: 'id',  publica: true, cols: ['id', 'fecha', 'hora_inicio', 'hora_fin', 'motivo'] },

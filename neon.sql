@@ -75,6 +75,10 @@ alter table reservas add column if not exists detalle jsonb not null default '[]
 
 -- ---------- Datos iniciales ------------------------------------------
 
+-- Aviso que se muestra arriba en la página de reservas
+alter table ajustes add column if not exists aviso text not null default '';
+alter table ajustes add column if not exists aviso_activo boolean not null default false;
+
 insert into ajustes (id) values (1) on conflict do nothing;
 
 insert into horario (dia, abierto, apertura, cierre, colacion_inicio, colacion_fin) values

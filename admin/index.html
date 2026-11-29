@@ -94,6 +94,8 @@
     .tl-cancel { margin-top: 18px; }
     .personas { color: var(--rojo); }
     .tl-cancel h3 { font-size: 1.2rem; margin-bottom: 8px; color: var(--suave); }
+    .aviso-ed { background: var(--rojo-claro, #fdecec); border: 1.5px solid #f3c2c2; border-radius: 12px; padding: 12px 14px; margin: 12px 0 6px; }
+    .aviso-ed textarea { margin-top: 8px; min-height: 60px; }
     .seg { display: inline-flex; background: var(--fondo); border-radius: 99px; padding: 3px; gap: 2px; }
     .seg button { border: 0; background: none; border-radius: 99px; padding: 7px 14px; font-weight: 600; cursor: pointer; color: var(--suave); }
     .seg button.sel { background: #fff; color: var(--tinta); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
@@ -234,6 +236,11 @@
       <section id="t-ajustes" class="oculto">
         <div class="tarjeta">
           <h2>Ajustes</h2>
+          <div class="aviso-ed">
+            <label class="check"><input type="checkbox" id="ajAvisoActivo"> Mostrar aviso a los clientes</label>
+            <textarea id="ajAviso" maxlength="200" placeholder="Ej: Este sábado cerramos a las 15:00"></textarea>
+            <p class="ayuda" style="margin:4px 0 0">Aparece arriba en la página de reservas, en rojo. Desmárcalo para ocultarlo sin borrar el texto.</p>
+          </div>
           <label for="ajNombre">Nombre de la peluquería</label><input type="text" id="ajNombre" maxlength="60">
           <label for="ajDir">Dirección</label><input type="text" id="ajDir" maxlength="120">
           <label for="ajWsp">WhatsApp del local</label><input type="tel" id="ajWsp" placeholder="9 1234 5678" maxlength="20">
@@ -675,6 +682,7 @@
     // ---------- Ajustes ----------
     function pintarAjustes() {
       const a = S.ajustes;
+      $('ajAviso').value = a.aviso || ''; $('ajAvisoActivo').checked = !!a.aviso_activo;
       $('ajNombre').value = a.nombre; $('ajDir').value = a.direccion || ''; $('ajWsp').value = a.whatsapp || '';
       $('ajIntervalo').value = String(a.intervalo_min);
       $('ajAnticipacion').value = a.anticipacion_min; $('ajDias').value = a.dias_max; $('ajPolitica').value = a.politica_cancelacion || '';
@@ -683,7 +691,8 @@
       const v = { nombre: $('ajNombre').value.trim() || 'Mi Peluquería', direccion: $('ajDir').value.trim(), whatsapp: $('ajWsp').value.trim(),
         intervalo_min: Number($('ajIntervalo').value),
         anticipacion_min: Math.max(0, Number($('ajAnticipacion').value) || 0), dias_max: Math.max(1, Number($('ajDias').value) || 30),
-        politica_cancelacion: $('ajPolitica').value.trim() };
+        politica_cancelacion: $('ajPolitica').value.trim(),
+        aviso: $('ajAviso').value.trim(), aviso_activo: $('ajAvisoActivo').checked && !!$('ajAviso').value.trim() };
       const { error } = await db.from('ajustes').update(v).eq('id', 1);
       if (error) return fallo(error);
       await cargarConfig(); toast('Ajustes guardados');
