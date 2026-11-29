@@ -29,10 +29,6 @@
   </header>
 
   <main class="contenedor">
-    <div id="avisoLocal" class="aviso-local oculto" role="status">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
-      <span id="avisoTexto"></span>
-    </div>
     <div class="pasos" id="barraPasos"><span></span><span></span><span></span></div>
 
     <div id="cargando" class="cargando">Cargando…</div>
@@ -249,7 +245,6 @@
         }
         if (S.ajustes.whatsapp) { $('lnkWsp').href = U.linkWhatsapp(S.ajustes.whatsapp, 'Hola, tengo una consulta'); $('lnkWsp').classList.remove('oculto'); }
         $('politica').textContent = S.ajustes.politica_cancelacion || '';
-        if (S.ajustes.aviso_activo && (S.ajustes.aviso || '').trim()) { $('avisoTexto').textContent = S.ajustes.aviso.trim(); $('avisoLocal').classList.remove('oculto'); }
         pintarServicios();
         $('cargando').classList.add('oculto');
 
