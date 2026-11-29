@@ -73,6 +73,20 @@ create unique index if not exists reservas_token_idx on reservas (token);
 alter table reservas add column if not exists personas int not null default 1 check (personas between 1 and 4);
 alter table reservas add column if not exists detalle jsonb not null default '[]'::jsonb;
 
+-- Caja: ventas cobradas (de una reserva o sin reserva)
+create table if not exists ventas (
+  id          serial primary key,
+  fecha       date not null,
+  hora        time not null default '00:00',
+  descripcion text not null default '',
+  monto       int  not null check (monto >= 0),
+  medio       text not null default 'efectivo' check (medio in ('efectivo','transferencia','tarjeta')),
+  reserva_id  uuid references reservas(id) on delete set null,
+  creado_en   timestamptz not null default now()
+);
+create index if not exists ventas_fecha_idx on ventas (fecha);
+create unique index if not exists ventas_reserva_idx on ventas (reserva_id) where reserva_id is not null;
+
 -- ---------- Datos iniciales ------------------------------------------
 
 insert into ajustes (id) values (1) on conflict do nothing;
