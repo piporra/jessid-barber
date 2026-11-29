@@ -73,6 +73,17 @@ create unique index if not exists reservas_token_idx on reservas (token);
 alter table reservas add column if not exists personas int not null default 1 check (personas between 1 and 4);
 alter table reservas add column if not exists detalle jsonb not null default '[]'::jsonb;
 
+-- Licencia de uso (la controla el creador de la app; el panel no puede modificarla)
+create table if not exists licencia (
+  id                 int primary key default 1 check (id = 1),
+  estado             text not null default 'activa' check (estado in ('activa','prueba')),
+  prueba_hasta       date,
+  contacto           text not null default 'Esteban León',
+  contacto_whatsapp  text not null default '',
+  bloquear_al_vencer boolean not null default false
+);
+insert into licencia (id) values (1) on conflict do nothing;
+
 -- ---------- Datos iniciales ------------------------------------------
 
 -- Aviso que se muestra arriba en la página de reservas

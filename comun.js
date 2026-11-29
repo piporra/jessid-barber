@@ -62,11 +62,24 @@
     return `https://wa.me/${n}?text=${encodeURIComponent(texto || '')}`;
   }
 
+  // Estado de la licencia: { tipo: 'activa' | 'quedan' | 'hoy' | 'vencida', dias, fin, bloquear, contacto, wsp }
+  async function licencia() {
+    try {
+      const r = await fetch('/api/licencia', { cache: 'no-store' });
+      const l = (await r.json()).data || {};
+      if (l.estado !== 'prueba' || !l.prueba_hasta) return { tipo: 'activa' };
+      const hoy = ahoraCL().fecha, fin = l.prueba_hasta;
+      const dias = Math.round((fechaUTC(fin) - fechaUTC(hoy)) / 86400000);
+      const tipo = dias > 0 ? 'quedan' : dias === 0 ? 'hoy' : 'vencida';
+      return { tipo, dias, fin, bloquear: tipo === 'vencida' && !!l.bloquear_al_vencer, contacto: l.contacto || 'el administrador', wsp: l.contacto_whatsapp || '' };
+    } catch (_) { return { tipo: 'activa' }; }
+  }
+
   function cliente() {
     const c = window.APP_CONFIG || {};
     return window.supabase.createClient(c.SUPABASE_URL, c.SUPABASE_ANON_KEY);
   }
 
   window.U = { TZ, DIAS, aMin, aHora, ahoraCL, diaSemana, sumarDias, fechaLarga, fechaCorta, clp, hhmm, esc,
-    soloDigitos, horasDisponibles, linkWhatsapp, cliente };
+    soloDigitos, horasDisponibles, linkWhatsapp, cliente, licencia };
 })();

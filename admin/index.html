@@ -96,6 +96,11 @@
     .tl-cancel h3 { font-size: 1.2rem; margin-bottom: 8px; color: var(--suave); }
     .aviso-ed { background: var(--rojo-claro, #fdecec); border: 1.5px solid #f3c2c2; border-radius: 12px; padding: 12px 14px; margin: 12px 0 6px; }
     .aviso-ed textarea { margin-top: 8px; min-height: 60px; }
+    .banner-licencia { background: #b3261e; color: #fff; padding: 12px 18px; display: flex; align-items: center; justify-content: center; gap: 10px 16px; flex-wrap: wrap; text-align: center; font-weight: 600; line-height: 1.4; }
+    .banner-licencia.aviso { background: #9a6a00; }
+    .banner-licencia.login { border-radius: 14px; margin-bottom: 14px; }
+    .banner-licencia a { background: #fff; color: #b3261e; border-radius: 99px; padding: 6px 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .bloqueo-licencia { max-width: 460px; margin: 40px auto; text-align: center; }
     .seg { display: inline-flex; background: var(--fondo); border-radius: 99px; padding: 3px; gap: 2px; }
     .seg button { border: 0; background: none; border-radius: 99px; padding: 7px 14px; font-weight: 600; cursor: pointer; color: var(--suave); }
     .seg button.sel { background: #fff; color: var(--tinta); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
@@ -131,6 +136,7 @@
 <body>
   <!-- Login -->
   <main id="vLogin" class="contenedor oculto" style="max-width:420px;padding-top:60px">
+    <div id="bannerLicenciaLogin" class="banner-licencia login oculto" role="alert"></div>
     <div class="tarjeta">
       <h2>Administración</h2>
       <p class="ayuda">Ingresa con tu cuenta</p>
@@ -146,6 +152,7 @@
 
   <!-- App -->
   <div id="vApp" class="oculto">
+    <div id="bannerLicencia" class="banner-licencia oculto" role="alert"></div>
     <div class="barra">
       <h1 id="tituloAdmin">Administración</h1>
       <a class="btn claro chico" href="/" target="_blank">Ver página</a>
@@ -279,7 +286,33 @@
     $('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') cerrarModal(); });
 
     // ---------- Sesión ----------
+    // ---------- Licencia (la controla el creador de la app) ----------
+    async function pintarLicencia() {
+      const L = await U.licencia();
+      if (L.tipo === 'activa') return L;
+      const f = U.fechaLarga(L.fin).replace(/^\S+ /, '');
+      const contacto = 'Ponte en contacto con el administrador de la app para seguir utilizándola.';
+      const textos = {
+        quedan: `Tu período de prueba de la app termina el ${f} (${L.dias === 1 ? 'queda 1 día' : 'quedan ' + L.dias + ' días'}). ${contacto}`,
+        hoy: `Tu período de prueba de la app termina hoy. ${contacto}`,
+        vencida: `Tu período de prueba de la app terminó el ${f}. ${contacto}`
+      };
+      const wsp = L.wsp ? `<a href="${U.linkWhatsapp(L.wsp, 'Hola, quiero seguir usando la app de reservas de ' + (S.ajustes ? S.ajustes.nombre : 'la barbería'))}" target="_blank" rel="noopener">Escribir a ${U.esc(L.contacto)}</a>` : '';
+      for (const id of ['bannerLicencia', 'bannerLicenciaLogin']) {
+        const el = $(id); el.innerHTML = `<span>${U.esc(textos[L.tipo])}</span>${wsp}`;
+        el.classList.toggle('aviso', L.tipo === 'quedan'); el.classList.remove('oculto');
+      }
+      return L;
+    }
+
     async function iniciar() {
+      const L = await pintarLicencia();
+      if (L.bloquear) {
+        $('vLogin').classList.add('oculto'); $('vApp').classList.remove('oculto');
+        document.querySelector('#vApp main').innerHTML = `<div class="tarjeta bloqueo-licencia"><h2>App en pausa</h2><p class="ayuda">El período de prueba terminó. Para volver a usar la agenda, contacta al administrador de la app.</p></div>`;
+        document.querySelector('#vApp .barra').classList.add('oculto');
+        return;
+      }
       const { data: { session } } = await db.auth.getSession();
       if (!session) return verLogin();
       const { data, error } = await db.from('admins').select('user_id').eq('user_id', session.user.id).maybeSingle();

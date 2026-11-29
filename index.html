@@ -253,6 +253,12 @@
         pintarServicios();
         $('cargando').classList.add('oculto');
 
+        const L = await U.licencia();
+        if (L.bloquear) {
+          ['paso1', 'barraPasos', 'misHoras'].forEach(id => $(id).classList.add('oculto'));
+          error($('errorGeneral'), 'Las reservas en línea no están disponibles por ahora. Escríbenos por WhatsApp para agendar tu hora.', 'atencion');
+          return;
+        }
         const token = new URLSearchParams(location.search).get('cancelar');
         if (token) { abrirLinkCancelar(token); return; }
         mostrar('paso1');
