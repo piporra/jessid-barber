@@ -7,7 +7,6 @@ const TABLAS = {
   servicios:{ pk: 'id',  publica: true, cols: ['id', 'nombre', 'descripcion', 'duracion_min', 'precio', 'activo', 'orden'] },
   horario:  { pk: 'dia', publica: true, cols: ['dia', 'abierto', 'apertura', 'cierre', 'colacion_inicio', 'colacion_fin'] },
   bloqueos: { pk: 'id',  publica: true, cols: ['id', 'fecha', 'hora_inicio', 'hora_fin', 'motivo'] },
-  ventas:   { pk: 'id',  publica: false, cols: ['id', 'fecha', 'hora', 'descripcion', 'monto', 'medio', 'reserva_id', 'creado_en'] },
   reservas: { pk: 'id',  publica: false, cols: ['id', 'codigo', 'servicio_id', 'servicio_nombre', 'precio', 'fecha', 'hora_inicio', 'hora_fin',
     'cliente_nombre', 'cliente_telefono', 'cliente_email', 'estado', 'nota_admin', 'origen', 'creado_en', 'token', 'personas', 'detalle'] }
 };

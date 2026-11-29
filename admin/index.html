@@ -98,37 +98,11 @@
     .seg button { border: 0; background: none; border-radius: 99px; padding: 7px 14px; font-weight: 600; cursor: pointer; color: var(--suave); }
     .seg button.sel { background: #fff; color: var(--tinta); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
     .caja-nav { display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; flex-wrap: wrap; }
+    .caja-conteo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .caja-conteo > div { background: var(--fondo); border-radius: 14px; padding: 18px 10px; text-align: center; }
+    .caja-conteo .num { display: block; font-family: 'Bebas Neue', sans-serif; font-size: 3rem; line-height: 1; color: var(--azul); letter-spacing: 1px; }
+    .caja-conteo .et { font-size: .85rem; color: var(--suave); font-weight: 600; }
     .caja-nav .tit { font-weight: 700; flex: 1; min-width: 160px; text-align: center; }
-    .caja-total { text-align: center; padding: 14px 0 6px; }
-    .caja-total .et { font-size: .8rem; color: var(--suave); text-transform: uppercase; letter-spacing: 1px; }
-    .caja-total .num { font-family: 'Bebas Neue', sans-serif; font-size: 3.4rem; line-height: 1; color: var(--azul); letter-spacing: 1px; }
-    .caja-medios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-    .caja-medios div { background: var(--fondo); border-radius: 12px; padding: 10px 12px; }
-    .caja-medios .et { font-size: .78rem; color: var(--suave); font-weight: 600; }
-    .caja-medios b { display: block; font-size: 1.1rem; }
-    .caja-medios small { color: var(--suave); }
-    .caja-datos { display: flex; justify-content: center; gap: 18px; margin-top: 12px; color: var(--suave); font-size: .9rem; flex-wrap: wrap; }
-    .caja-datos b { color: var(--tinta); }
-    .barra-dia { display: grid; grid-template-columns: 92px minmax(0, 1fr) 84px; gap: 10px; align-items: center; font-size: .88rem; padding: 4px 0; }
-    .barra-dia .b { height: 12px; background: var(--fondo); border-radius: 99px; overflow: hidden; }
-    .barra-dia .b span { display: block; height: 100%; background: var(--azul); border-radius: 99px; }
-    .barra-dia .m { text-align: right; font-weight: 600; white-space: nowrap; }
-    .venta { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--linea); }
-    .venta:first-child { border-top: 0; }
-    .venta .h { font-weight: 700; font-size: .9rem; }
-    .venta .h small { display: block; font-weight: 400; color: var(--suave); font-size: .75rem; }
-    .venta .d { min-width: 0; }
-    .venta .d .medio { font-size: .78rem; color: var(--suave); }
-    .venta .m { font-weight: 700; text-align: right; white-space: nowrap; }
-    .venta .m button { display: block; margin: 4px 0 0 auto; border: 0; background: none; color: var(--suave); font-size: .78rem; cursor: pointer; text-decoration: underline; }
-    .pendiente { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--linea); font-size: .92rem; }
-    .pendiente:first-of-type { border-top: 0; }
-    .medios-pago { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
-    .medios-pago label { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; border: 1.5px solid var(--linea); border-radius: 12px; padding: 12px 6px; cursor: pointer; font-weight: 600; font-size: .9rem; }
-    .medios-pago input { position: absolute; opacity: 0; pointer-events: none; }
-    .medios-pago label:has(input:checked) { border-color: var(--azul); background: var(--acento-claro); color: var(--azul); }
-    .pagado { display: inline-block; font-size: .78rem; font-weight: 700; color: var(--ok); background: var(--ok-claro); border-radius: 99px; padding: 3px 9px; margin-top: 4px; }
-    .tl .reserva .pagado { margin-top: 2px; }
     .modal-fondo { position: fixed; inset: 0; background: rgba(34,28,24,.45); display: grid; place-items: center; padding: 16px; z-index: 50; }
     .modal { background: var(--papel); border-radius: 16px; padding: 22px; width: 100%; max-width: 460px; max-height: 92vh; overflow: auto; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
     .modal h3 { font-size: 1.35rem; margin-bottom: 6px; }
@@ -143,10 +117,7 @@
       .tl .reserva .info .c { font-size: .8rem; }
       .tl-fila { grid-template-columns: 48px minmax(0, 1fr); gap: 8px; }
       .dia-h .horas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .caja-medios { grid-template-columns: 1fr; }
-      .caja-medios div { display: flex; justify-content: space-between; align-items: baseline; }
-      .barra-dia { grid-template-columns: 70px minmax(0, 1fr) 76px; }
-      .reserva .lado { grid-column: 2; text-align: left; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+            .reserva .lado { grid-column: 2; text-align: left; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
       .reserva .lado .p { margin: 0; }
       .reserva .lado > div { display: inline; }
       .nav-dia .tit { order: 5; flex-basis: 100%; }
@@ -207,10 +178,7 @@
       <!-- SERVICIOS -->
       <section id="t-caja" class="oculto">
         <div class="tarjeta">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-            <div class="seg" id="cajaPeriodo"><button data-p="dia" class="sel">Día</button><button data-p="semana">Semana</button><button data-p="mes">Mes</button></div>
-            <button class="btn acento chico" id="btnNuevaVenta">+ Agregar venta</button>
-          </div>
+          <div class="seg" id="cajaPeriodo"><button data-p="dia" class="sel">Día</button><button data-p="semana">Semana</button><button data-p="mes">Mes</button></div>
           <div class="caja-nav">
             <button class="btn claro chico" id="cajaAnt" aria-label="Anterior">‹</button>
             <span class="tit" id="cajaTitulo"></span>
@@ -218,19 +186,7 @@
             <button class="btn claro chico" id="cajaHoy">Hoy</button>
           </div>
           <div id="cajaResumen"><div class="cargando">Cargando…</div></div>
-        </div>
-        <div class="tarjeta oculto" id="cajaPendientesBox">
-          <h2>Sin cobrar</h2>
-          <p class="ayuda">Reservas que ya pasaron y no tienen cobro registrado.</p>
-          <div id="cajaPendientes"></div>
-        </div>
-        <div class="tarjeta oculto" id="cajaDiasBox">
-          <h2>Por día</h2>
-          <div id="cajaDias" style="margin-top:8px"></div>
-        </div>
-        <div class="tarjeta">
-          <h2>Ventas</h2>
-          <div id="cajaVentas" style="margin-top:6px"></div>
+          <p class="ayuda" style="text-align:center;margin:10px 0 0">Cuenta las reservas confirmadas que ya se atendieron. Las canceladas no se suman.</p>
         </div>
       </section>
 
@@ -365,8 +321,6 @@
       const apagada = est === 'cancelada';
       const tel = U.esc(r.cliente_telefono);
       const btns = [];
-      const venta = VENTA_DE[r.id];
-      if (est === 'confirmada' && !venta) btns.push(`<button class="btn verde chico" data-acc="cobrar" data-id="${r.id}">Cobrar</button>`);
       if (est === 'confirmada') btns.push(`<a class="btn claro chico" target="_blank" rel="noopener" href="${mensajeConfirmacion(r)}">Enviar confirmación</a>`);
       if (est !== 'cancelada') btns.push(`<button class="btn claro chico" data-acc="cancelar" data-id="${r.id}">Cancelar</button>`);
       btns.push(`<a class="btn claro chico" target="_blank" rel="noopener" href="${U.linkWhatsapp(r.cliente_telefono, 'Hola ' + r.cliente_nombre.split(' ')[0] + ', ')}">WhatsApp</a>`);
@@ -380,7 +334,7 @@
           ${r.nota_admin ? `<div class="nota">${U.esc(r.nota_admin)}</div>` : ''}
         </div>
         <div class="lado"><span class="chip ${est}">${ETQ[est]}</span>
-          <div class="p">${U.clp(r.precio)}</div>${venta ? `<div class="pagado">✓ Pagado · ${MEDIOS[venta.medio]}</div>` : ''}</div>
+          <div class="p">${U.clp(r.precio)}</div></div>
         <div class="btns">${btns.join('')}</div>
       </div>`;
     }
@@ -393,19 +347,14 @@
         (r.token ? `\n\nSi no puedes venir, cancela tu hora aquí:\n${location.origin}/?cancelar=${r.token}` : ''));
     }
 
-    let RESERVAS = {}, VENTA_DE = {};
-    const MEDIOS = { efectivo: 'Efectivo', transferencia: 'Transferencia', tarjeta: 'Tarjeta' };
+    let RESERVAS = {};
     async function cargarAgenda() {
       const hoy = U.ahoraCL().fecha;
       $('diaTitulo').textContent = U.fechaLarga(S.dia) + (S.dia === hoy ? ' (hoy)' : '');
-      const [dia, vd] = await Promise.all([
-        db.from('reservas').select('*').eq('fecha', S.dia).order('hora_inicio'),
-        db.from('ventas').select('*').eq('fecha', S.dia)
-      ]);
+      const dia = await db.from('reservas').select('*').eq('fecha', S.dia).order('hora_inicio');
       if (dia.error) return fallo(dia.error);
-      RESERVAS = {}; VENTA_DE = {};
+      RESERVAS = {};
       dia.data.forEach(r => RESERVAS[r.id] = r);
-      (vd.data || []).forEach(v => { if (v.reserva_id) VENTA_DE[v.reserva_id] = v; });
 
       const ver = $('verOcultas').checked;
       const activas = dia.data.filter(r => r.estado === 'confirmada');
@@ -500,47 +449,7 @@
       const acc = b.dataset.acc;
       if (acc === 'cancelar') return modalCancelar(r);
       if (acc === 'nota') return modalNota(r);
-      if (acc === 'cobrar') return modalCobrar({ reserva: r });
     });
-
-    // ---------- Cobrar (con o sin reserva) ----------
-    function modalCobrar({ reserva, fecha }) {
-      const r = reserva;
-      const titulo = r ? 'Cobrar' : 'Agregar venta';
-      abrirModal(`<h3>${titulo}</h3>
-        ${r ? `<p class="ayuda">${U.esc(r.cliente_nombre)} · ${r.personas > 1 ? r.personas + ' personas · ' : ''}${U.esc(r.servicio_nombre)} · ${U.fechaLarga(r.fecha)} ${U.hhmm(r.hora_inicio)}</p>`
-             : `<p class="ayuda">Para clientes sin reserva, productos u otros ingresos.</p>
-                <label for="vDesc">Descripción</label><input type="text" id="vDesc" maxlength="80" placeholder="Ej: corte sin reserva, cera para el pelo">
-                <label for="vFecha">Día</label><input type="date" id="vFecha" value="${fecha || U.ahoraCL().fecha}">`}
-        <label for="vMonto">Monto ($)</label><input type="number" id="vMonto" min="0" step="500" inputmode="numeric" value="${r ? r.precio : ''}">
-        <label>Medio de pago</label>
-        <div class="medios-pago">
-          <label><input type="radio" name="medio" value="efectivo" checked>Efectivo</label>
-          <label><input type="radio" name="medio" value="transferencia">Transferencia</label>
-          <label><input type="radio" name="medio" value="tarjeta">Tarjeta</label>
-        </div>
-        <div id="vError" class="aviso error oculto"></div>
-        <div class="acciones"><button class="btn claro" id="mCancel">Volver</button><button class="btn verde" id="mOk">Guardar</button></div>`);
-      $('mCancel').onclick = cerrarModal;
-      if (!r) setTimeout(() => $('vDesc').focus(), 100);
-      $('mOk').onclick = async () => {
-        const monto = Number($('vMonto').value), medio = document.querySelector('input[name=medio]:checked').value;
-        const err = (m) => { $('vError').textContent = m; $('vError').classList.remove('oculto'); };
-        if (!(monto >= 0) || $('vMonto').value === '') return err('Ingresa el monto.');
-        const ahora = U.ahoraCL();
-        const f = r ? r.fecha : $('vFecha').value;
-        if (!f) return err('Elige el día.');
-        const desc = r ? (r.cliente_nombre + ' · ' + (r.personas > 1 ? r.personas + ' personas · ' : '') + r.servicio_nombre) : ($('vDesc').value.trim() || 'Venta sin reserva');
-        $('mOk').disabled = true;
-        const { error } = await db.from('ventas').insert({
-          fecha: f, hora: r ? U.hhmm(r.hora_inicio) : (f === ahora.fecha ? U.aHora(ahora.min) : '12:00'),
-          descripcion: desc.slice(0, 120), monto, medio, reserva_id: r ? r.id : null
-        });
-        if (error) { $('mOk').disabled = false; return err(/duplicate|unique/i.test(error.message) ? 'Esta reserva ya estaba cobrada.' : error.message); }
-        cerrarModal(); toast(`Cobro registrado: ${U.clp(monto)} en ${MEDIOS[medio].toLowerCase()}`);
-        if (!$('t-caja').classList.contains('oculto')) cargarCaja(); else cargarAgenda();
-      };
-    }
 
     // ---------- Caja ----------
     const C = { periodo: 'dia', ref: U.ahoraCL().fecha };
@@ -563,50 +472,19 @@
       else { const [y, m] = C.ref.split('-').map(Number); const d = new Date(Date.UTC(y, m - 1 + n, 1)); C.ref = d.toISOString().slice(0, 10); }
       cargarCaja();
     }
-    let VENTAS_CAJA = {}, RES_PEND = {};
     async function cargarCaja() {
       const { desde, hasta, titulo } = rangoCaja();
       $('cajaTitulo').textContent = titulo;
-      const [v, r] = await Promise.all([
-        db.from('ventas').select('*').gte('fecha', desde).lte('fecha', hasta).order('fecha').order('hora'),
-        db.from('reservas').select('*').eq('estado', 'confirmada').gte('fecha', desde).lte('fecha', hasta).order('fecha').order('hora_inicio')
-      ]);
-      if (v.error) return fallo(v.error);
+      const r = await db.from('reservas').select('*').eq('estado', 'confirmada').gte('fecha', desde).lte('fecha', hasta);
       if (r.error) return fallo(r.error);
-      const ventas = v.data; VENTAS_CAJA = {}; ventas.forEach(x => VENTAS_CAJA[x.id] = x);
-      const cobradas = new Set(ventas.map(x => x.reserva_id).filter(Boolean));
       const ahora = U.ahoraCL();
-      const pend = r.data.filter(x => !cobradas.has(x.id) && (x.fecha < ahora.fecha || (x.fecha === ahora.fecha && U.aMin(x.hora_fin) <= ahora.min)));
-      RES_PEND = {}; pend.forEach(x => RES_PEND[x.id] = x);
-
-      const total = ventas.reduce((a, x) => a + x.monto, 0);
-      const por = (m) => ventas.filter(x => x.medio === m);
-      const suma = (l) => l.reduce((a, x) => a + x.monto, 0);
-      const pendTotal = pend.reduce((a, x) => a + x.precio, 0);
-      $('cajaResumen').innerHTML = `
-        <div class="caja-total"><div class="et">Total vendido</div><div class="num">${U.clp(total)}</div></div>
-        <div class="caja-medios">${['efectivo', 'transferencia', 'tarjeta'].map(m => `<div><span class="et">${MEDIOS[m]}</span><b>${U.clp(suma(por(m)))}</b><small>${por(m).length} ${por(m).length === 1 ? 'venta' : 'ventas'}</small></div>`).join('')}</div>
-        <div class="caja-datos"><span><b>${ventas.length}</b> ${ventas.length === 1 ? 'venta' : 'ventas'}</span>${ventas.length ? `<span>Promedio <b>${U.clp(Math.round(total / ventas.length))}</b></span>` : ''}${pend.length ? `<span>Sin cobrar <b>${U.clp(pendTotal)}</b></span>` : ''}</div>`;
-
-      $('cajaPendientesBox').classList.toggle('oculto', !pend.length);
-      $('cajaPendientes').innerHTML = pend.map(x => `<div class="pendiente">
-          <span><b>${U.esc(x.cliente_nombre)}</b> · ${x.personas > 1 ? x.personas + ' personas · ' : ''}${U.esc(x.servicio_nombre)}<br><span class="ayuda">${C.periodo === 'dia' ? '' : U.fechaLarga(x.fecha) + ' · '}${U.hhmm(x.hora_inicio)} · ${U.clp(x.precio)}</span></span>
-          <button class="btn verde chico" data-cobrar-pend="${x.id}">Cobrar</button></div>`).join('');
-
-      const multi = C.periodo !== 'dia';
-      $('cajaDiasBox').classList.toggle('oculto', !multi || !ventas.length);
-      if (multi && ventas.length) {
-        const porDia = {}; ventas.forEach(x => porDia[x.fecha] = (porDia[x.fecha] || 0) + x.monto);
-        const max = Math.max(...Object.values(porDia));
-        $('cajaDias').innerHTML = Object.keys(porDia).sort().map(f => { const c = U.fechaCorta(f);
-          return `<div class="barra-dia"><span>${c.dia} ${c.num} ${c.mes}</span><div class="b"><span style="width:${Math.max(3, Math.round(porDia[f] / max * 100))}%"></span></div><span class="m">${U.clp(porDia[f])}</span></div>`; }).join('');
-      }
-
-      $('cajaVentas').innerHTML = ventas.length ? [...ventas].reverse().map(x => { const c = U.fechaCorta(x.fecha);
-        return `<div class="venta"><div class="h">${U.hhmm(x.hora)}${multi ? `<small>${c.dia} ${c.num}</small>` : ''}</div>
-          <div class="d">${U.esc(x.descripcion)}<div class="medio">${MEDIOS[x.medio]}${x.reserva_id ? ' · con reserva' : ''}</div></div>
-          <div class="m">${U.clp(x.monto)}<button data-borrar-venta="${x.id}">Borrar</button></div></div>`; }).join('')
-        : '<div class="vacio">Sin ventas en este período.</div>';
+      const hechas = r.data.filter(x => x.fecha < ahora.fecha || (x.fecha === ahora.fecha && U.aMin(x.hora_fin) <= ahora.min));
+      const atenciones = hechas.reduce((a, x) => a + (x.personas || 1), 0);
+      const total = hechas.reduce((a, x) => a + x.precio, 0);
+      $('cajaResumen').innerHTML = `<div class="caja-conteo">
+          <div><span class="num">${atenciones}</span><span class="et">${atenciones === 1 ? 'atención' : 'atenciones'}</span></div>
+          <div><span class="num">${U.clp(total)}</span><span class="et">total</span></div>
+        </div>`;
     }
     document.querySelectorAll('#cajaPeriodo button').forEach(b => b.onclick = () => {
       document.querySelectorAll('#cajaPeriodo button').forEach(x => x.classList.toggle('sel', x === b));
@@ -615,18 +493,6 @@
     $('cajaAnt').onclick = () => moverCaja(-1);
     $('cajaSig').onclick = () => moverCaja(1);
     $('cajaHoy').onclick = () => { C.ref = U.ahoraCL().fecha; cargarCaja(); };
-    $('btnNuevaVenta').onclick = () => modalCobrar({ fecha: C.periodo === 'dia' ? C.ref : U.ahoraCL().fecha });
-    $('t-caja').addEventListener('click', async (e) => {
-      const p = e.target.closest('[data-cobrar-pend]');
-      if (p) return modalCobrar({ reserva: RES_PEND[p.dataset.cobrarPend] });
-      const d = e.target.closest('[data-borrar-venta]');
-      if (d) {
-        if (d.dataset.seguro !== '1') { d.dataset.seguro = '1'; d.textContent = '¿Seguro? Toca otra vez'; setTimeout(() => { if (d.isConnected) { d.dataset.seguro = ''; d.textContent = 'Borrar'; } }, 4000); return; }
-        const { error } = await db.from('ventas').delete().eq('id', Number(d.dataset.borrarVenta));
-        if (error) return fallo(error);
-        toast('Venta borrada'); cargarCaja();
-      }
-    });
 
     function modalCancelar(r) {
       abrirModal(`<h3>Cancelar reserva</h3>
