@@ -24,6 +24,8 @@
     .tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 14px; padding-bottom: 2px; }
     .tab { border: 1.5px solid var(--linea); background: #fff; border-radius: 99px; padding: 8px 15px; cursor: pointer; font-weight: 600; white-space: nowrap; }
     .tab.sel { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+    .tab .corto { display: none; }
+    html, body { overflow-x: hidden; }
     .tab .badge { background: var(--acento); color: #fff; border-radius: 99px; font-size: .72rem; padding: 1px 7px; margin-left: 4px; }
     .nav-dia { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .nav-dia input { width: auto; }
@@ -116,6 +118,13 @@
     .opciones input { margin-top: 4px; }
     .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--tinta); color: #fff; padding: 10px 16px; border-radius: 10px; z-index: 60; font-size: .92rem; }
     @media (max-width: 600px) {
+      .barra { padding: 14px 16px 10px; gap: 8px; }
+      .barra h1 { font-size: 1.3rem; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .barra .btn { padding: 7px 10px; }
+      .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; overflow: visible; }
+      .tab { padding: 9px 4px; font-size: .9rem; text-align: center; }
+      .tab .largo { display: none; }
+      .tab .corto { display: inline; }
       .reserva { grid-template-columns: 54px 1fr; }
       .tl .reserva { grid-template-columns: minmax(0, 1fr); }
       .tl .reserva .lado { grid-column: 1; }
@@ -162,7 +171,7 @@
         <button class="tab" data-t="caja">Caja</button>
         <button class="tab" data-t="servicios">Servicios</button>
         <button class="tab" data-t="horario">Horario</button>
-        <button class="tab" data-t="bloqueos">Días bloqueados</button>
+        <button class="tab" data-t="bloqueos"><span class="largo">Días bloqueados</span><span class="corto">Bloqueos</span></button>
         <button class="tab" data-t="ajustes">Ajustes</button>
       </div>
 
