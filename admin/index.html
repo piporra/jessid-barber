@@ -283,12 +283,13 @@
     async function pintarLicencia() {
       const L = await U.licencia();
       if (L.tipo === 'activa') return L;
-      const f = U.fechaLarga(L.fin).replace(/^\S+ /, '');
+      const f = L.fin ? U.fechaLarga(L.fin).replace(/^\S+ /, '') : '';
       const contacto = 'Ponte en contacto con el administrador de la app para seguir utilizándola.';
       const textos = {
         quedan: `Tu período de prueba de la app termina el ${f} (${L.dias === 1 ? 'queda 1 día' : 'quedan ' + L.dias + ' días'}). ${contacto}`,
         hoy: `Tu período de prueba de la app termina hoy. ${contacto}`,
-        vencida: `Tu período de prueba de la app terminó el ${f}. ${contacto}`
+        vencida: `Tu período de prueba de la app terminó el ${f}. ${contacto}`,
+        pausa: `La app está en pausa. Contacta al administrador, ${L.contacto}, para reactivarla.`
       };
       const wsp = L.wsp ? `<a href="${U.linkWhatsapp(L.wsp, 'Hola, quiero seguir usando la app de reservas de ' + (S.ajustes ? S.ajustes.nombre : 'la barbería'))}" target="_blank" rel="noopener">Escribir a ${U.esc(L.contacto)}</a>` : '';
       for (const id of ['bannerLicencia', 'bannerLicenciaLogin']) {
@@ -302,7 +303,7 @@
       const L = await pintarLicencia();
       if (L.bloquear) {
         $('vLogin').classList.add('oculto'); $('vApp').classList.remove('oculto');
-        document.querySelector('#vApp main').innerHTML = `<div class="tarjeta bloqueo-licencia"><h2>App en pausa</h2><p class="ayuda">El período de prueba terminó. Para volver a usar la agenda, contacta al administrador de la app.</p></div>`;
+        document.querySelector('#vApp main').innerHTML = `<div class="tarjeta bloqueo-licencia"><h2>App en pausa</h2><p class="ayuda">Para volver a usar la agenda, contacta al administrador de la app: <b>${U.esc(L.contacto)}</b>.</p></div>`;
         document.querySelector('#vApp .barra').classList.add('oculto');
         return;
       }

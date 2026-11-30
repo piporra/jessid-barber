@@ -76,13 +76,15 @@ alter table reservas add column if not exists detalle jsonb not null default '[]
 -- Licencia de uso (la controla el creador de la app; el panel no puede modificarla)
 create table if not exists licencia (
   id                 int primary key default 1 check (id = 1),
-  estado             text not null default 'activa' check (estado in ('activa','prueba')),
+  estado             text not null default 'activa' check (estado in ('activa','prueba','pausa')),
   prueba_hasta       date,
   contacto           text not null default 'Esteban León',
   contacto_whatsapp  text not null default '',
   bloquear_al_vencer boolean not null default false
 );
 insert into licencia (id) values (1) on conflict do nothing;
+alter table licencia drop constraint if exists licencia_estado_check;
+alter table licencia add constraint licencia_estado_check check (estado in ('activa','prueba','pausa'));
 
 -- ---------- Datos iniciales ------------------------------------------
 

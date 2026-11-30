@@ -67,6 +67,7 @@
     try {
       const r = await fetch('/api/licencia', { cache: 'no-store' });
       const l = (await r.json()).data || {};
+      if (l.estado === 'pausa') return { tipo: 'pausa', bloquear: true, contacto: l.contacto || 'el administrador', wsp: l.contacto_whatsapp || '' };
       if (l.estado !== 'prueba' || !l.prueba_hasta) return { tipo: 'activa' };
       const hoy = ahoraCL().fecha, fin = l.prueba_hasta;
       const dias = Math.round((fechaUTC(fin) - fechaUTC(hoy)) / 86400000);
