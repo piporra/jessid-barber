@@ -96,6 +96,12 @@
       <h2 id="tituloExito">¡Tu hora está reservada!</h2>
       <p class="ayuda" id="textoExito"></p>
       <div class="resumen" id="resumen5" style="text-align:left"></div>
+      <div class="guardar-img">
+        <p class="aviso-img">📌 <b>Guarda tu reserva en la galería.</b> Así no se pierde aunque se te borren los mensajes de WhatsApp.</p>
+        <img id="imgReserva" alt="Imagen de tu reserva">
+        <button class="btn" id="btnDescargarImg">Descargar imagen de mi reserva</button>
+        <p class="ayuda" id="ayudaImg">También puedes mantener presionada la imagen y tocar «Descargar imagen».</p>
+      </div>
       <div class="acciones">
         <a class="btn claro" id="btnWspExito" target="_blank" rel="noopener">Escribir por WhatsApp</a>
         <button class="btn" id="btnNueva">Nueva reserva</button>
@@ -387,7 +393,7 @@
         if (/tomar esa hora|no está disponible|anticipación/.test(e.message || '')) { await refrescarOcupadas(); }
         return;
       }
-      S.reserva = { ...data, telefono };
+      S.reserva = { ...data, telefono, nombre };
       guardarHora(data.token);
       exito();
     };
@@ -401,7 +407,34 @@
       $('btnWspExito').classList.toggle('oculto', !wsp);
       if (wsp) $('btnWspExito').href = U.linkWhatsapp(wsp, `Hola, reservé ${r.personas > 1 ? 'para ' + r.personas + ' personas (' + r.servicio + ')' : r.servicio} el ${U.fechaLarga(r.fecha)} a las ${U.hhmm(r.hora_inicio)}. Mi código es ${r.codigo}.`);
       mostrar('paso5');
+      prepararImagen(r);
     }
+
+    // Imagen de la reserva para guardar en la galería
+    let IMG_RESERVA = null;
+    async function prepararImagen(r) {
+      IMG_RESERVA = null; $('imgReserva').removeAttribute('src');
+      try {
+        const blob = await U.imagenReserva({ nombre: r.nombre, servicio: r.personas > 1 ? r.personas + ' personas: ' + r.servicio : r.servicio,
+          fecha: r.fecha, hora: r.hora_inicio, codigo: r.codigo, direccion: S.ajustes.direccion, whatsapp: S.ajustes.whatsapp, local: S.ajustes.nombre });
+        IMG_RESERVA = { blob, nombre: `reserva-${(r.codigo || '').toLowerCase()}.png` };
+        $('imgReserva').src = URL.createObjectURL(blob);
+      } catch (_) {}
+    }
+    $('btnDescargarImg').onclick = async () => {
+      if (!IMG_RESERVA) return;
+      const { blob, nombre } = IMG_RESERVA;
+      const esIphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const archivo = new File([blob], nombre, { type: 'image/png' });
+      // En iPhone, "Compartir" trae la opción "Guardar imagen", que la deja en Fotos
+      if (esIphone && navigator.canShare && navigator.canShare({ files: [archivo] })) {
+        try { await navigator.share({ files: [archivo] }); $('ayudaImg').textContent = 'Elige «Guardar imagen» y quedará en tus Fotos.'; return; }
+        catch (e) { if (e && e.name === 'AbortError') return; }
+      }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      $('ayudaImg').textContent = '✓ Imagen descargada. La encuentras en tu galería, en la carpeta Descargas.';
+    };
 
     // Volver atrás
     document.querySelectorAll('[data-volver]').forEach(b => b.onclick = () => {

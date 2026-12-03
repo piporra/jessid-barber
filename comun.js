@@ -54,6 +54,50 @@
     return res;
   }
 
+  // Imagen de la reserva (para que el cliente la guarde en su galería)
+  let LOGO_IMG = null;
+  function cargarLogo() {
+    if (LOGO_IMG) return Promise.resolve(LOGO_IMG);
+    return new Promise((ok) => { const i = new Image(); i.onload = () => { LOGO_IMG = i; ok(i); }; i.onerror = () => ok(null); i.src = '/logo.png'; });
+  }
+  function telBonito(t) { const d = soloDigitos(t).replace(/^56/, ''); return d.length === 9 ? `${d[0]} ${d.slice(1, 5)} ${d.slice(5)}` : t; }
+  async function imagenReserva(d) {
+    try { await Promise.all([document.fonts.load('100px "Bebas Neue"'), document.fonts.load('700 40px Inter'), document.fonts.load('400 30px Inter')]); } catch (_) {}
+    const logo = await cargarLogo();
+    const W = 1080, H = 1350, AZ = '#1D3FAF', RJ = '#D62828';
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const c = cv.getContext('2d');
+    const bebas = (px) => `${px}px "Bebas Neue", "Arial Narrow", sans-serif`;
+    const inter = (px, w = 700) => `${w} ${px}px Inter, Arial, sans-serif`;
+    const ajustar = (txt, fuente, px, max) => { let t = px; c.font = fuente(t); while (c.measureText(txt).width > max && t > 18) { t -= 2; c.font = fuente(t); } return t; };
+    const redondo = (x, y, w, h, rad) => { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, rad); else c.rect(x, y, w, h); };
+    c.fillStyle = AZ; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#fff'; redondo(60, 60, 960, 1230, 48); c.fill();
+    if (logo) { const lw = 400, lh = lw * logo.height / logo.width; c.drawImage(logo, (W - lw) / 2, 120, lw, lh); }
+    else { c.fillStyle = AZ; c.font = bebas(110); c.textAlign = 'center'; c.fillText(d.local || 'Jessid Barber', W / 2, 230); }
+    c.textAlign = 'center'; c.font = inter(36); const pill = '✓ Hora reservada'; const pw = c.measureText(pill).width + 70;
+    c.fillStyle = '#e8f7ee'; redondo((W - pw) / 2, 300, pw, 72, 36); c.fill();
+    c.fillStyle = '#15803d'; c.fillText(pill, W / 2, 349);
+    c.strokeStyle = '#d1d5db'; c.lineWidth = 6; c.setLineDash([18, 12]); c.beginPath(); c.moveTo(120, 430); c.lineTo(960, 430); c.stroke(); c.setLineDash([]);
+    c.fillStyle = AZ; c.beginPath(); c.arc(60, 430, 31, 0, Math.PI * 2); c.arc(1020, 430, 31, 0, Math.PI * 2); c.fill();
+    const X = 140, MAX = 800;
+    const lbl = (t, y, der) => { c.textAlign = der ? 'right' : 'left'; c.fillStyle = '#6b7280'; c.font = inter(26, 600); c.fillText(t.toUpperCase().split('').join(String.fromCharCode(8202)), der ? 940 : X, y); };
+    const val = (t, y, px = 42) => { c.textAlign = 'left'; c.fillStyle = '#111'; ajustar(t, (n) => inter(n), px, MAX); c.fillText(t, X, y); };
+    lbl('Fecha', 490);
+    const fecha = fechaLarga(d.fecha).toUpperCase();
+    c.fillStyle = AZ; c.textAlign = 'left'; ajustar(fecha, bebas, 96, MAX); c.fillText(fecha, X, 580);
+    lbl('Hora', 650); lbl('Código', 650, true);
+    c.fillStyle = AZ; c.font = bebas(140); c.textAlign = 'left'; c.fillText(hhmm(d.hora), X, 780);
+    c.fillStyle = '#111'; c.font = inter(60); c.textAlign = 'right'; c.fillText(d.codigo || '', 940, 760);
+    lbl('Cliente', 840); val(d.nombre || '', 890);
+    lbl('Servicio', 955); val(d.servicio || '', 1005);
+    lbl('Dirección', 1070); val(d.direccion || '', 1118, 38);
+    c.save(); redondo(60, 60, 960, 1230, 48); c.clip(); c.fillStyle = RJ; c.fillRect(60, 1150, 960, 140); c.restore();
+    c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = inter(34); c.fillText('📌 Guarda esta imagen en tu galería', W / 2, 1210);
+    c.font = inter(28, 400); c.fillText(d.whatsapp ? `Si no puedes venir, avísanos al ${telBonito(d.whatsapp)}` : 'Si no puedes venir, avísanos', W / 2, 1254);
+    return new Promise((ok) => cv.toBlob(ok, 'image/png'));
+  }
+
   // Link de WhatsApp (Chile: agrega 56 si falta)
   function linkWhatsapp(tel, texto) {
     let n = soloDigitos(tel);
@@ -82,5 +126,5 @@
   }
 
   window.U = { TZ, DIAS, aMin, aHora, ahoraCL, diaSemana, sumarDias, fechaLarga, fechaCorta, clp, hhmm, esc,
-    soloDigitos, horasDisponibles, linkWhatsapp, cliente, licencia };
+    soloDigitos, horasDisponibles, linkWhatsapp, cliente, licencia, imagenReserva };
 })();
